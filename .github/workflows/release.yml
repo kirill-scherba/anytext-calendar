@@ -96,6 +96,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
+          # Three days, not the default ninety: the binaries only have to survive until the release
+          # job takes them, and every stored megabyte counts against the account's 500 MB
+          # (10.12.2026, the account hit the ceiling and anytext-gui could not publish).
+          retention-days: 3
           path: |
             ${{ env.ASSET }}
             ${{ env.ASSET }}.sha256
